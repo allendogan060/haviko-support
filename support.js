@@ -92,7 +92,7 @@ function renderChatMessages() {
           <p style="white-space:pre-line;margin:6px 0;">${escapeHTML(message.emailDraft.text)}</p>
           ${message.emailDraft.sent
             ? '<span class="sent-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Gesendet</span>'
-            : '<button type="button" class="primary send-draft-btn" data-index="' + index + '">Jetzt an Haviko senden</button>'}
+            : '<button type="button" class="primary send-draft-btn" data-index="' + index + '">Jetzt an haviko. senden</button>'}
         </div>`;
     }
     return `<div class="chat-msg ${message.role}">${escapeHTML(message.content)}</div>`;
