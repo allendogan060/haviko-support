@@ -6,7 +6,10 @@
   <meta name="theme-color" content="#094038">
   <title>Haviko Support</title>
   <meta name="description" content="Hilfe-Center für Haviko: frag Haviki, unseren KI-Assistenten, oder schreib direkt unserem Team.">
-  <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/haviko-icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
   <style>
     :root {
       color-scheme: light;
@@ -83,8 +86,11 @@
       background: rgba(8,121,102,0.1);
       display: flex; align-items: center; justify-content: center;
       margin-bottom: 14px;
-      font-size: 22px;
+      color: var(--action);
     }
+    .card-icon svg { width: 24px; height: 24px; }
+    .sent-state { display: inline-flex; align-items: center; gap: 6px; color: #087966; font-weight: 700; }
+    .sent-state svg { width: 16px; height: 16px; }
     form.contact-form { display: none; margin-top: 18px; flex-direction: column; gap: 10px; }
     form.contact-form.visible { display: flex; }
     form.contact-form input, form.contact-form textarea {
@@ -150,21 +156,21 @@
 
   <section class="cards">
     <div class="card">
-      <div class="card-icon">🤖</div>
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div>
       <h2>Mit Haviki chatten</h2>
       <p>Unser KI-Assistent kennt sich mit der Restaurant-App und dem Gastportal aus und hilft sofort weiter — rund um die Uhr.</p>
       <button class="primary" id="open-chat" type="button">Chat öffnen</button>
     </div>
     <div class="card">
-      <div class="card-icon">✉️</div>
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div>
       <h2>Team kontaktieren</h2>
       <p>Lieber direkt mit einem Menschen sprechen? Schreib uns, wir melden uns per E-Mail zurück.</p>
-      <button class="primary" id="open-form" type="button">Nachricht schreiben</button>
+      <button class="primary" id="open-form" type="button" aria-expanded="false" aria-controls="contact-form">Nachricht schreiben</button>
       <form class="contact-form" id="contact-form">
-        <input type="text" id="cf-name" placeholder="Dein Name (optional)" autocomplete="name">
-        <input type="email" id="cf-email" placeholder="Deine E-Mail-Adresse" autocomplete="email">
-        <input type="text" id="cf-subject" placeholder="Worum geht's?" required>
-        <textarea id="cf-message" placeholder="Deine Nachricht" required></textarea>
+        <input type="text" id="cf-name" placeholder="Dein Name (optional)" aria-label="Dein Name (optional)" autocomplete="name" maxlength="120">
+        <input type="email" id="cf-email" placeholder="Deine E-Mail-Adresse" aria-label="Deine E-Mail-Adresse" autocomplete="email" required maxlength="254">
+        <input type="text" id="cf-subject" placeholder="Worum geht's?" aria-label="Betreff" required maxlength="160">
+        <textarea id="cf-message" placeholder="Deine Nachricht" aria-label="Deine Nachricht" required maxlength="5000"></textarea>
         <button class="primary" type="submit">Senden</button>
         <p class="notice success" id="cf-success" hidden>Danke! Wir melden uns so schnell wie möglich per E-Mail.</p>
         <p class="notice error" id="cf-error" hidden></p>
@@ -191,10 +197,10 @@
         <div class="chat-empty">Hallo, ich bin Haviki! Erzähl mir kurz, worum es geht — ich helfe direkt weiter oder bereite eine Nachricht an unser Team vor.</div>
       </div>
       <div class="chat-email-field">
-        <input type="email" id="chat-email" placeholder="Deine E-Mail-Adresse, falls wir zurückschreiben sollen (optional)">
+        <input type="email" id="chat-email" placeholder="E-Mail für eine Antwort (optional)" aria-label="Deine E-Mail-Adresse (optional)" autocomplete="email">
       </div>
       <form class="chat-compose" id="chat-form">
-        <input type="text" id="chat-input" placeholder="Nachricht an Haviki…" autocomplete="off">
+        <input type="text" id="chat-input" placeholder="Nachricht an Haviki…" aria-label="Nachricht an Haviki" autocomplete="off">
         <button type="submit">Senden</button>
       </form>
     </div>
@@ -242,7 +248,9 @@
     // Contact form
     // ==========================================================================
     $("open-form").addEventListener("click", () => {
-      $("contact-form").classList.toggle("visible");
+      const open = $("contact-form").classList.toggle("visible");
+      $("open-form").setAttribute("aria-expanded", String(open));
+      if (open) $("cf-email").focus();
     });
 
     $("contact-form").addEventListener("submit", async (event) => {
@@ -287,12 +295,12 @@
       }
       chatMessagesEl.innerHTML = chatHistory.map((message, index) => {
         if (message.emailDraft) {
-          return `<div class="chat-msg assistant">${escapeHTML(message.displayText)}</div>
+          return `${message.displayText ? `<div class="chat-msg assistant">${escapeHTML(message.displayText)}</div>` : ""}
             <div class="email-confirm" data-index="${index}">
               <strong>${escapeHTML(message.emailDraft.subject)}</strong>
               <p style="white-space:pre-line;margin:6px 0;">${escapeHTML(message.emailDraft.text)}</p>
               ${message.emailDraft.sent
-                ? '<span style="color:#087966;">✓ Gesendet</span>'
+                ? '<span class="sent-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Gesendet</span>'
                 : '<button type="button" class="primary send-draft-btn" data-index="' + index + '">Jetzt an Haviko senden</button>'}
             </div>`;
         }

@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#00866a",
+  "background_color": "#f6f1ea",
+  "theme_color": "#0a5a49",
   "icons": [
     {
       "src": "./assets/haviko-icon-192.png",
