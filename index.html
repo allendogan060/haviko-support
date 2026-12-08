@@ -61,6 +61,17 @@
       gap: 18px;
     }
     @media (max-width: 680px) { .cards { grid-template-columns: 1fr; } }
+    .hc-entry { max-width: 856px; margin: 0 auto 18px; display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 18px; background: linear-gradient(160deg, var(--forest), var(--forest-deep)); color: #fff; text-decoration: none; box-shadow: 0 10px 30px rgba(8, 55, 45, .18); }
+    .hc-entry:hover { filter: brightness(1.06); }
+    .hc-entry:focus-visible { outline: 3px solid #69aef0; outline-offset: 3px; }
+    .hc-entry-icon { flex: none; width: 46px; height: 46px; border-radius: 13px; background: rgba(255, 255, 255, .14); display: grid; place-items: center; }
+    .hc-entry-icon svg, .hc-entry-go svg { width: 24px; height: 24px; }
+    .hc-entry-text { flex: 1; min-width: 0; }
+    .hc-entry-text strong { display: block; font-size: 18px; }
+    .hc-entry-text span { display: block; color: rgba(255, 255, 255, .82); font-size: 14.5px; }
+    .hc-entry-go { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 12px; background: #fff; color: var(--forest); font-weight: 700; font-size: 15px; }
+    .hc-entry-wrap { padding: 0 22px; }
+    @media (max-width: 680px) { .hc-entry { flex-wrap: wrap; } .hc-entry-go { width: 100%; justify-content: center; } }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -154,6 +165,14 @@
     <h1>Wie können wir helfen?</h1>
     <p>Frag Haviki, unseren KI-Assistenten, oder schreib direkt unserem Support-Team.</p>
   </section>
+
+  <div class="hc-entry-wrap">
+    <a class="hc-entry" href="https://haviko.de/helpcenter/">
+      <span class="hc-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+      <span class="hc-entry-text"><strong>Hilfecenter durchsuchen</strong><span>Anleitungen zu allen haviko.-Apps, von der haviko. ID bis zur Kasse. Oft geht es so am schnellsten.</span></span>
+      <span class="hc-entry-go">Zum Hilfecenter<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
 
   <section class="cards">
     <div class="card">
