@@ -2,6 +2,21 @@ const SUPABASE_URL = "https://dlapwemckfhxklytbqkk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_VeeQLARNn-sULZ4snvp3HA_Hd78H5RN";
 const $ = (id) => document.getElementById(id);
 
+// Illustration für den leeren Haviki-Chat (haviko.-Satz), per dynamischem Import von der eigenen Adresse (CSP script-src 'self').
+let illustrate = null;
+function decorateChatEmpty() {
+  if (!illustrate) return;
+  document.querySelectorAll(".chat-empty:not([data-illu-done])").forEach((el) => {
+    el.dataset.illuDone = "1";
+    el.insertAdjacentHTML("afterbegin", illustrate("haviki-new-chat", { size: 140, className: "chat-empty-illu" }));
+  });
+}
+import("./illustrations.js?v=1").then((m) => {
+  illustrate = m.illustration;
+  decorateChatEmpty();
+  new MutationObserver(decorateChatEmpty).observe(document.documentElement, { childList: true, subtree: true });
+}).catch(() => {});
+
 // ==========================================================================
 // Anonymous session for the Haviki chat - support.haviko.de is a public
 // page with no Haviko account required, but the haviko-chat edge
